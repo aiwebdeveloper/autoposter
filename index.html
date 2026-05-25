@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#6366F1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AutoPost Pro">
+    <title>AutoPost Pro - Professional Social Media Automation</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%236366F1'/><stop offset='100%' style='stop-color:%2310B981'/></linearGradient></defs><rect fill='url(%23g)' width='180' height='180' rx='40'/><text x='90' y='110' font-size='90' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --danger: #EF4444;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-tertiary: #334155;
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-tertiary: #94A3B8;
+            --border: #475569;
+            --success: #10B981;
+            --nav-height: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow: hidden;
+        }
+
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--bg-primary);
+        }
+
+        #header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+            gap: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #6366F1, #10B981);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .header-title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .header-title h1 {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366F1, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-title p {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-badge {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #10B981;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10B981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        #content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            padding-bottom: calc(var(--nav-height) + 16px);
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        #content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #content::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 3px;
+        }
+
+        #content::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+
+        #nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+            display: flex;
+            z-index: 50;
+            gap: 0;
+        }
+
+        .nav-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 8px 4px;
+        }
+
+        .nav-btn:active {
+            opacity: 0.7;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+        }
+
+        .nav-btn .icon {
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-btn.active .icon {
+            transform: scale(1.1);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(30, 41, 59, 0.3));
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.4));
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(16, 185, 129, 0.08) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #6366F1, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-tertiary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(30, 41, 59, 0.3));
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366F1, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366F1, #4F46E5);
+            color: white;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(71, 85, 105, 0.1);
+            border-color: rgba(71, 85, 105, 0.5);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 10px;
+            color: var(--text-primary);
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: rgba(99, 102, 241, 0.5);
+            background: rgba(30, 41, 59, 0.7);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 4px;
+        }
+
+        .chip:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .chip.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .plan-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(30, 41, 59, 0.3));
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.4));
+        }
+
+        .plan-card.selected {
+            border: 2px solid var(--primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.05));
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .plan-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .plan-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Syne', sans-serif;
+        }
+
+        .plan-price-period {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .plan-features li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .client-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(71, 85, 105, 0.2);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .client-item:hover {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(71, 85, 105, 0.3);
+        }
+
+        .client-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6366F1, #10B981);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .client-info {
+            flex: 1;
+        }
+
+        .client-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .client-posts {
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        #toast {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #toast.error {
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #EF4444;
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+
+    <!-- Header -->
+    <div id="header">
+        <div class="header-left">
+            <div class="logo">⚡</div>
+            <div class="header-title">
+                <h1>AutoPost Pro</h1>
+                <p>Social AI Manager</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="plan-badge">
+                <div class="status-dot"></div>
+                <span>ACTIVE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div id="content">
+
+        <!-- Dashboard Page -->
+        <div id="page-dashboard" class="page active">
+
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Welcome Back! 👋</h2>
+                    <p>Start automating your social media posting in seconds</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Total Posts</div>
+                    <div class="stat-value" id="stat-posts">127</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Active Clients</div>
+                    <div class="stat-value" id="stat-clients">8</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section">
+                <div class="section-title">⚡ <span>Quick Start</span></div>
+                <button class="btn btn-primary" onclick="showPage('page-composer')">
+                    ✏️ Create New Post
+                </button>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="section">
+                <div class="section-title">📊 <span>Your Platforms</span></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+                    <div class="card" style="text-align: center; padding: 14px;">
+                        <div style="font-size: 24px; margin-bottom: 6px;">📱</div>
+                        <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Instagram</div>
+                        <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">23 posts</div>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 14px;">
+                        <div style="font-size: 24px; margin-bottom: 6px;">f</div>
+                        <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Facebook</div>
+                        <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">18 posts</div>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 14px;">
+                        <div style="font-size: 24px; margin-bottom: 6px;">𝕏</div>
+                        <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Twitter</div>
+                        <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">34 posts</div>
+                    </div>
+                    <div class="card" style="text-align: center; padding: 14px;">
+                        <div style="font-size: 24px; margin-bottom: 6px;">📌</div>
+                        <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Pinterest</div>
+                        <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 4px;">52 posts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clients Section -->
+            <div class="section">
+                <div class="section-title">👥 <span>Your Clients</span></div>
+                <div class="client-item">
+                    <div class="client-avatar">🛍️</div>
+                    <div class="client-info">
+                        <div class="client-name">Tech Store</div>
+                        <div class="client-posts">42 posts • Updated 2h ago</div>
+                    </div>
+                </div>
+                <div class="client-item">
+                    <div class="client-avatar">🎨</div>
+                    <div class="client-info">
+                        <div class="client-name">Creative Studio</div>
+                        <div class="client-posts">28 posts • Updated 5h ago</div>
+                    </div>
+                </div>
+                <div class="client-item">
+                    <div class="client-avatar">🏥</div>
+                    <div class="client-info">
+                        <div class="client-name">Wellness Co</div>
+                        <div class="client-posts">57 posts • Updated 1d ago</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="showPage('page-clients')">
+                    Manage All Clients
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Composer Page -->
+        <div id="page-composer" class="page">
+
+            <h1 style="font-size: 22px; margin-bottom: 16px; font-weight: 700;">Create New Post</h1>
+
+            <div class="section">
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">
+                    Select Client
+                </label>
+                <select>
+                    <option>Tech Store</option>
+                    <option>Creative Studio</option>
+                    <option>Wellness Co</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">
+                    Platforms
+                </label>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="chip active">📱 Instagram</span>
+                    <span class="chip">f Facebook</span>
+                    <span class="chip">𝕏 Twitter</span>
+                    <span class="chip">📌 Pinterest</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">
+                    Caption / Content
+                </label>
+                <textarea placeholder="Write your post or use AI to generate..."></textarea>
+                <button class="btn btn-secondary" style="width: 100%;">
+                    ✨ Generate with AI
+                </button>
+            </div>
+
+            <div class="section">
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">
+                    Schedule For
+                </label>
+                <input type="text" placeholder="Now or select a date/time">
+            </div>
+
+            <button class="btn btn-primary" style="margin-bottom: 16px;">
+                📤 Post Now
+            </button>
+            <button class="btn btn-ghost" style="width: 100%;" onclick="showPage('page-dashboard')">
+                Cancel
+            </button>
+
+        </div>
+
+        <!-- Clients Page -->
+        <div id="page-clients" class="page">
+
+            <h1 style="font-size: 22px; margin-bottom: 16px; font-weight: 700;">Manage Clients</h1>
+
+            <button class="btn btn-primary" style="margin-bottom: 16px;">
+                ➕ Add New Client
+            </button>
+
+            <div class="section">
+                <div class="client-item">
+                    <div class="client-avatar">🛍️</div>
+                    <div class="client-info">
+                        <div class="client-name">Tech Store</div>
+                        <div class="client-posts">42 posts • 4 platforms</div>
+                    </div>
+                </div>
+                <div class="client-item">
+                    <div class="client-avatar">🎨</div>
+                    <div class="client-info">
+                        <div class="client-name">Creative Studio</div>
+                        <div class="client-posts">28 posts • 3 platforms</div>
+                    </div>
+                </div>
+                <div class="client-item">
+                    <div class="client-avatar">🏥</div>
+                    <div class="client-info">
+                        <div class="client-name">Wellness Co</div>
+                        <div class="client-posts">57 posts • 4 platforms</div>
+                    </div>
+                </div>
+                <div class="client-item">
+                    <div class="client-avatar">🍕</div>
+                    <div class="client-info">
+                        <div class="client-name">Pizza Palace</div>
+                        <div class="client-posts">34 posts • 2 platforms</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-ghost" style="width: 100%;" onclick="showPage('page-dashboard')">
+                ← Back
+            </button>
+
+        </div>
+
+        <!-- Plans Page -->
+        <div id="page-plans" class="page">
+
+            <h1 style="font-size: 22px; margin-bottom: 8px; font-weight: 700;">Choose Your Plan</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">Scale your social media management with confidence</p>
+
+            <!-- Free Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div>
+                        <div class="plan-name">Starter</div>
+                        <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">Perfect for beginners</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="plan-price">FREE</div>
+                    </div>
+                </div>
+                <ul class="plan-features">
+                    <li>Up to 20 posts/month</li>
+                    <li>2 social platforms</li>
+                    <li>1 client account</li>
+                    <li>Basic AI captions</li>
+                    <li>Community support</li>
+                </ul>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;">
+                    Current Plan
+                </button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="plan-card selected">
+                <div class="plan-header">
+                    <div>
+                        <div class="plan-name">Professional</div>
+                        <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">For growing agencies</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="plan-price">$19<span class="plan-price-period">/mo</span></div>
+                    </div>
+                </div>
+                <ul class="plan-features">
+                    <li>500 posts/month</li>
+                    <li>All 4 platforms</li>
+                    <li>5 client accounts</li>
+                    <li>Advanced AI with custom templates</li>
+                    <li>Priority email support</li>
+                    <li>Analytics dashboard</li>
+                    <li>Scheduled posting</li>
+                </ul>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 12px;">
+                    ✓ Current Plan
+                </button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div>
+                        <div class="plan-name">Enterprise</div>
+                        <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 2px;">Unlimited everything</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="plan-price">$49<span class="plan-price-period">/mo</span></div>
+                    </div>
+                </div>
+                <ul class="plan-features">
+                    <li>Unlimited posts</li>
+                    <li>All platforms + custom integrations</li>
+                    <li>Unlimited client accounts</li>
+                    <li>Premium AI with brand voice</li>
+                    <li>24/7 priority support</li>
+                    <li>Advanced analytics</li>
+                    <li>API access</li>
+                    <li>White-label options</li>
+                </ul>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 12px;">
+                    Upgrade Now
+                </button>
+            </div>
+
+            <div style="margin-top: 20px; padding: 14px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 12px; text-align: center;">
+                <p style="font-size: 12px; color: var(--text-secondary);">
+                    💳 <strong>Free trial:</strong> 14 days with full Pro access. No credit card required.
+                </p>
+            </div>
+
+            <button class="btn btn-ghost" style="width: 100%; margin-top: 16px;" onclick="showPage('page-dashboard')">
+                ← Back
+            </button>
+
+        </div>
+
+        <!-- Settings Page -->
+        <div id="page-settings" class="page">
+
+            <h1 style="font-size: 22px; margin-bottom: 16px; font-weight: 700;">Settings</h1>
+
+            <div class="section">
+                <div class="section-title">🔧 <span>Account</span></div>
+                <div class="card" style="padding: 12px; margin-bottom: 8px;">
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Email</div>
+                    <div style="font-size: 13px; color: var(--text-primary); margin-top: 4px;">user@example.com</div>
+                </div>
+                <div class="card" style="padding: 12px; margin-bottom: 8px;">
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Plan</div>
+                    <div style="font-size: 13px; color: var(--primary); margin-top: 4px; font-weight: 600;">Professional</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🔐 <span>Security</span></div>
+                <button class="btn btn-ghost" style="width: 100%; margin-bottom: 8px;">
+                    🔑 Change Password
+                </button>
+                <button class="btn btn-ghost" style="width: 100%;">
+                    📱 Two-Factor Authentication
+                </button>
+            </div>
+
+            <div class="section">
+                <div class="section-title">⚙️ <span>Preferences</span></div>
+                <div class="card" style="padding: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Dark Mode</div>
+                        </div>
+                        <input type="checkbox" checked style="width: 16px; height: 16px; cursor: pointer;">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-ghost" style="width: 100%; margin-top: 20px; color: #EF4444; border-color: rgba(239, 68, 68, 0.2);">
+                🚪 Logout
+            </button>
+
+            <button class="btn btn-ghost" style="width: 100%; margin-top: 8px; color: #EF4444; border-color: rgba(239, 68, 68, 0.2);">
+                🗑️ Delete Account
+            </button>
+
+            <button class="btn btn-ghost" style="width: 100%; margin-top: 16px;" onclick="showPage('page-dashboard')">
+                ← Back
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div id="nav">
+        <button class="nav-btn active" onclick="switchNav(this, 'page-dashboard')">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </button>
+        <button class="nav-btn" onclick="switchNav(this, 'page-composer')">
+            <span class="icon">✏️</span>
+            <span>Compose</span>
+        </button>
+        <button class="nav-btn" onclick="switchNav(this, 'page-plans')">
+            <span class="icon">💎</span>
+            <span>Plans</span>
+        </button>
+        <button class="nav-btn" onclick="switchNav(this, 'page-settings')">
+            <span class="icon">⚙️</span>
+            <span>Settings</span>
+        </button>
+    </div>
+
+</div>
+
+<!-- Toast Notification -->
+<div id="toast"></div>
+
+<script>
+    // Navigation
+    function switchNav(button, pageId) {
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        
+        button.classList.add('active');
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        // Update nav
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        const navMap = {
+            'page-dashboard': 0,
+            'page-composer': 1,
+            'page-plans': 2,
+            'page-settings': 3
+        };
+        if (navMap[pageId] !== undefined) {
+            document.querySelectorAll('.nav-btn')[navMap[pageId]].classList.add('active');
+        }
+    }
+
+    // Toast notification
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.remove('error');
+        if (isError) toast.classList.add('error');
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(err => 
+            console.log('SW registration failed:', err)
+        );
+    }
+
+    // Install PWA
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        deferredPrompt = e;
+    });
+
+    function installApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    showToast('App installed successfully!');
+                }
+                deferredPrompt = null;
+            });
+        }
+    }
+
+    // Prevent double tap zoom
+    document.addEventListener('touchend', (e) => {
+        if (e.touches.length === 0) {
+            e.preventDefault();
+        }
+    }, false);
+</script>
+
+</body>
+</html>
